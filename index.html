@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Photography</title>
+<meta name="description" content="Photography portfolio of Your Name.">
+<style>
+  :root { --bg:#111; --fg:#eee; --muted:#999; }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--bg); color:var(--fg); font-family:Georgia, serif; line-height:1.6; }
+  header { text-align:center; padding:3rem 1rem 1.5rem; }
+  header h1 { font-weight:normal; letter-spacing:.15em; text-transform:uppercase; font-size:1.6rem; }
+  header p { color:var(--muted); margin-top:.5rem; }
+  nav { text-align:center; padding-bottom:1.5rem; }
+  nav a { color:var(--muted); margin:0 .8rem; text-decoration:none; font-family:sans-serif; font-size:.9rem; }
+  nav a:hover { color:var(--fg); }
+  .grid { columns:3 280px; column-gap:12px; padding:0 12px 2rem; max-width:1400px; margin:auto; }
+  .grid img { width:100%; display:block; margin-bottom:12px; cursor:zoom-in; }
+  #about, #contact { max-width:600px; margin:auto; padding:2rem 1rem; text-align:center; }
+  #about h2, #contact h2 { font-weight:normal; letter-spacing:.1em; text-transform:uppercase; font-size:1.1rem; margin-bottom:1rem; }
+  a { color:var(--fg); }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; padding:2rem; }
+  #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.92); display:none; align-items:center; justify-content:center; cursor:zoom-out; }
+  #lightbox img { max-width:95vw; max-height:95vh; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Brody Blowers</h1>
+  <p>Photography</p>
+</header>
+
+<nav>
+  <a href="#work">Work</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- GALLERY: put your photos in the "images" folder, then list each one below.
+     Copy a line per photo. alt = a short description (good for accessibility and search). -->
+<main id="work" class="grid">
+  <img src="photos/DSCF9199.jpg" loading="lazy">
+  <img src="photos/DSCF9228.jpg" loading="lazy">
+  <img src="photos/DSCF9071.jpg" loading="lazy">
+  <img src="photos/DSCF9067.jpg" loading="lazy">
+  <img src="photos/DSCF9234.jpg" loading="lazy">
+  <img src="photos/DSCF9044.jpg" loading="lazy">
+</main>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Based in Poulsbo, Washington. Junior @ University of Washington. Hobbyist photographer since 2022</p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p><a href="mailto:brodysb@uw.edu">brodysb@uw.edu</a></p>
+  <p><a href="https://instagram.com/bbruhdy">Instagram</a></p>
+</section>
+
+<footer>&copy; <span id="yr"></span> Brody Blowers. All rights reserved.</footer>
+
+<div id="lightbox"><img alt=""></div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.grid img').forEach(i => i.addEventListener('click', () => {
+    lbImg.src = i.src; lbImg.alt = i.alt; lb.style.display = 'flex';
+  }));
+  lb.addEventListener('click', () => lb.style.display = 'none');
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.style.display = 'none'; });
+</script>
+</body>
+</html>
